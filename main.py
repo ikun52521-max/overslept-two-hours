@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Write one short excuse text to the boss after oversleeping by two hours."""
+"""Write one short excuse text to the boss after oversleeping by two hours.
+
+The message is validated (single line, length/word limits, clean spacing)
+before it is written to /output/entry.txt and printed to stdout.
+"""
 
 import os
 import sys
@@ -26,6 +30,10 @@ def validate(message: str) -> None:
         raise ValueError(f"message is {len(words)} words, over {MAX_WORDS}")
     if not message.strip():
         raise ValueError("message must not be empty")
+    if message != message.strip():
+        raise ValueError("message must not have leading or trailing whitespace")
+    if "  " in message or "\t" in message:
+        raise ValueError("message must use single spaces between words")
 
 
 def main() -> int:
